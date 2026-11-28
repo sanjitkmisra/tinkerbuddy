@@ -66,6 +66,7 @@ footer{color:var(--sub);font-size:12.5px;text-align:center;padding:10px 24px 30p
       <div><h1 id="cname2"></h1><div class="sub" id="csub"></div></div>
       <div style="text-align:right"><div class="sub" id="joinLabel">Class code</div><div class="code" id="join"></div><div class="sub" id="joinHow"></div></div>
     </div>
+    <p class="sub"><a href="../install/" target="_blank" rel="noopener">Setup help: download, connect a child and start the first lesson</a></p>
     <div class="card row hidden" id="planCard" style="justify-content:space-between;align-items:center">
       <div><h2 style="margin:0" id="planName"></h2><div class="sub" id="planInfo"></div></div>
       <div style="text-align:right"><button id="upgrade" class="hidden"></button><button id="manage" class="ghost hidden">Manage billing</button><div class="sub" id="upgradeInfo"></div><p class="msg" id="planMsg"></p></div>
@@ -83,7 +84,7 @@ footer{color:var(--sub);font-size:12.5px;text-align:center;padding:10px 24px 30p
       <button id="rotate" class="ghost">New join code</button></div>
       <div class="row" style="margin-top:10px"><label class="sub"><input type="checkbox" id="sVoice"> Allow voice input (talk button)</label>
       <label class="sub"><input type="checkbox" id="sShots"> Allow workspace pictures (better answers about how a design looks)</label></div>
-      <p class="sub">When a limit is reached, or AI is paused, TinkerBuddy keeps working with its free offline lessons. Your plan sets the most these can be; you can set them lower.</p>
+      <p class="sub">Dollar amounts here are AI service safety limits, not charges to you. Free plans require no payment. When a limit is reached, or AI is paused, built-in lessons stay available. Your plan sets the maximum limits; you can set them lower.</p>
       <p class="msg" id="setMsg"></p>
       <div class="row" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><button id="delClass" class="danger">Delete</button>
         <span class="sub" id="delInfo" style="flex:1;min-width:240px">Deletes the codes, the children’s names and all learning history for good. Children’s TinkerBuddy keeps working, without AI answers from this plan.</span></div>
@@ -152,10 +153,10 @@ function render(){
   renderPlan();
   $('kind').textContent = fam ? 'Family' : 'Class';
   $('cname2').textContent = c.name;
-  $('csub').textContent = state.students.length + (fam ? ' child' : ' student') + (state.students.length === 1 ? '' : 's') + ' linked';
+  $('csub').textContent = state.students.length + (fam ? (state.students.length === 1 ? ' child' : ' children') : (state.students.length === 1 ? ' student' : ' students')) + ' linked';
   $('join').textContent = c.joinCode;
   $('joinLabel').textContent = fam ? 'Family code' : 'Class code';
-  $('joinHow').textContent = 'For a new child, type it in TinkerBuddy → Settings → ' + (fam ? 'Family' : 'Class') + ' code';
+  $('joinHow').textContent = 'For a new child: paste this into the TinkerBuddy welcome tab, then click Connect TinkerBuddy. Use a child code for another computer.';
   $('peopleTitle').textContent = fam ? 'Children' : 'Students';
   var tiles = $('tiles'); tiles.textContent = '';
   [[w.activeStudents + ' / ' + state.students.length, fam ? 'designing this week' : 'students active this week'], [w.minutes, 'minutes designing'], [w.steps, 'steps checked'], [w.partsFinished, 'project parts finished'], [usd(state.aiTodayUsd) + ' / ' + usd(c.classDailyUsd), 'AI cost today / limit']]
@@ -190,7 +191,7 @@ function render(){
       d.appendChild(r); d.appendChild(pairMsg); td.appendChild(d); dtr.appendChild(td); tb.appendChild(dtr);
     }
   });
-  if (!state.students.length) { var tr0 = el('tr'), td0 = el('td', fam ? 'No child linked yet.' : 'No students yet.'); td0.colSpan = 9; tr0.appendChild(td0); tb.appendChild(tr0); }
+  if (!state.students.length) { var tr0 = el('tr'), td0 = el('td', 'No one connected yet. Follow the install guide, then paste the ' + (fam ? 'family' : 'class') + ' code above into the TinkerBuddy welcome tab. A profile appears here after connecting.'); td0.colSpan = 9; tr0.appendChild(td0); tb.appendChild(tr0); }
   var g = $('grid'); g.textContent = '';
   if (!state.skillGrid.length) g.appendChild(el('tr')).appendChild(el('td', 'No skills practised yet.', 'sub'));
   else {

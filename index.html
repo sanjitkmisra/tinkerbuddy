@@ -170,7 +170,7 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
 </div></section>
 
 <section id="start"><div class="wrap start">
-  <div class="side"><span class="eyebrow">Start free</span><h2>Set up in a minute.</h2><p>Pick family or class and enter your email. We send you a link to finish; then you get a code for your child or students and a private code for your dashboard. Children never need an email or account.</p><img src="assets/mascot-explain.svg" alt="" onerror="this.remove()"></div>
+  <div class="side"><span class="eyebrow">Start free</span><h2>Create your free dashboard.</h2><p>An adult signs up here first. We email a link to confirm your signup and show your family or class code. Then install TinkerBuddy in the browser your child will use and connect it with that code. Children need no TinkerBuddy login. Tinkercad has its own separate sign-in.</p><img src="assets/mascot-explain.svg" alt="" onerror="this.remove()"></div>
   <div>
     <div class="card" id="form">
       <div class="choice">
@@ -188,21 +188,23 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
     </div>
     <div class="card hidden" id="sent">
       <h3 style="font-size:26px">Check your email 📬</h3>
-      <p>We sent a link to <b id="sentTo"></b>. Open it within 30 minutes to finish setting up and see your codes.</p>
+      <p>We sent a link to <b id="sentTo"></b>. Look for <b>Finish setting up your TinkerBuddy family</b> (or class). Click <b>Finish setting up</b> in that email within 30 minutes. It opens a page with your codes. Keep that page open while you install.</p>
       <p class="sub">Nothing there after a few minutes? Check spam, or <a href="#start" id="again">try again</a>. One free family per email: if you already have one, the email has a link to its dashboard instead.</p>
     </div>
     <div class="card hidden" id="done">
-      <h3 style="font-size:26px">You’re set up 🎉</h3>
+      <h3 style="font-size:26px">Your dashboard is ready 🎉</h3>
+      <p>Next, connect TinkerBuddy on your child’s computer. Keep this page open so you can return for the family or class code.</p>
       <p><b id="whoCode">Family code</b> — paste this into the extension’s setup page:</p><div class="secret" id="join"></div>
       <button class="btn btn-primary" id="copyFamily" type="button">Copy family or class code</button>
       <p><a class="btn btn-ghost" id="setupDownloadLink" href="https://www.tinkerbuddy.app/install/#download">Next: download and install</a></p>
       <p><b>Your private dashboard code</b> — for you only. Save it now; we can’t show it again:</p><div class="secret" id="access"></div>
-      <button class="btn btn-ghost" id="copy" type="button">Copy both</button>
+      <button class="btn btn-ghost" id="copy" type="button">Copy both codes for safekeeping</button>
       <ol>
-        <li><a id="installLink" href="https://www.tinkerbuddy.app/install/">Download and install TinkerBuddy</a> in Chrome or Edge, then open a Tinkercad design and click the TinkerBuddy button.</li>
-        <li>The extension opens a setup page. Paste your <span id="whoCode2">family</span> code and click <b>Connect TinkerBuddy</b>. No email or password needed in the extension.</li>
-        <li>Open your <a id="dashLink" href="dashboard">dashboard</a> and enter your private code.</li>
+        <li><a id="installLink" href="https://www.tinkerbuddy.app/install/">Follow the download and install guide</a> in the Chrome or Edge browser your child will use.</li>
+        <li>On the TinkerBuddy welcome tab, paste your <span id="whoCode2">family</span> code and click <b>Connect TinkerBuddy</b>. Wait for <b>You’re connected</b>.</li>
+        <li>Click <b>Open Tinkercad</b>. Sign in to Tinkercad, open a 3D design, then choose <b>Wake TinkerBuddy</b> from the extension’s menu.</li>
       </ol>
+      <p>To see progress later, open your <a id="dashLink" href="dashboard">adult dashboard</a>. If asked to sign in, use your private dashboard code or request an email link. The family code is only for connecting the extension.</p>
     </div>
   </div>
 </div></section>
