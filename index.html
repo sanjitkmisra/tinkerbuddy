@@ -122,7 +122,8 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
     <span class="eyebrow">AI design coach for Tinkercad · ages 8–14</span>
     <h1>The design coach that <em>never does it for them.</em></h1>
     <p class="lead">TinkerBuddy sits inside Tinkercad. It helps your child plan their build, rings the exact button to press, notices when each step is done and explains why. They do every click themselves.</p>
-    <div class="cta"><a class="btn btn-primary" href="#start">Start free</a><a class="btn btn-ghost" href="#how">See how it works</a></div>
+    <div class="cta"><a class="btn btn-primary" href="#start">Start free</a><a class="btn btn-ghost" id="downloadLink" href="https://www.tinkerbuddy.app/install/">Download for Chrome or Edge</a></div>
+    <p class="sub">Try the free tier today. An adult installs this early version in a few steps. No card needed.</p>
     <div class="trust"><span>No student accounts</span><span>No ads</span><span>Never stores what kids type or say</span></div>
   </div>
   <div class="shot">
@@ -196,7 +197,7 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
       <p><b>Your private dashboard code</b> — for you only. Save it now; we can’t show it again:</p><div class="secret" id="access"></div>
       <button class="btn btn-ghost" id="copy" type="button">Copy both</button>
       <ol>
-        <li>Install TinkerBuddy in Chrome or Edge<span class="soon">store listing coming soon</span>, open a Tinkercad design and click the TinkerBuddy button.</li>
+        <li><a id="installLink" href="https://www.tinkerbuddy.app/install/">Download and install TinkerBuddy</a> in Chrome or Edge, then open a Tinkercad design and click the TinkerBuddy button.</li>
         <li>In TinkerBuddy’s Settings, type the <span id="whoCode2">family</span> code (and initials if you like), then Join.</li>
         <li>Open your <a id="dashLink" href="dashboard">dashboard</a> and enter your private code.</li>
       </ol>
@@ -226,6 +227,7 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
 var api = window.TB_API || location.pathname.replace(/\/(signup|start)\/?$/, '');
 var site = window.TB_SITE || api;
 var $ = function(id){ return document.getElementById(id); };
+['downloadLink','installLink'].forEach(function(id){ $(id).href = (window.TB_SITE || 'https://www.tinkerbuddy.app') + '/install/'; });
 ['privacyLink','privacyLink2','privacyLink3','privacyLink4'].forEach(function(id){ $(id).href = site + '/privacy'; });
 ['termsLink','termsLink2'].forEach(function(id){ $(id).href = site + '/terms'; });
 $('safetyLink').href = site + '/safety';
