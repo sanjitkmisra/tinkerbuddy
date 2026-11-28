@@ -20,7 +20,7 @@
 <li>Children don't make accounts. We never ask a child for a name, email or password.</li>
 <li>Our server does not store questions, answers or pictures. We don't store what a child says either. The one exception is an answer someone reports.</li>
 <li>AI answers only start after a parent or teacher gives the child a family or class code. Before that, only the built-in lessons work, and nothing is sent to our AI provider.</li>
-<li>A parent or teacher sees progress only if the child types in their family or class code.</li>
+<li>A parent or teacher sees progress only after a family, class or child code connects the browser. Child codes let the same child continue their skills on another computer.</li>
 <li>No ads. No tracking across websites. We never sell or rent data.</li>
 <li>No one trains AI on children's data. Not us, and not our AI provider.</li>
 <li>We only share data with the companies that help us run TinkerBuddy. They may use it only for that.</li>
@@ -33,6 +33,7 @@
 <tr><td><b>What is on screen.</b> A short text list of the Tinkercad buttons on screen and what is selected. Also the project plan, such as "rocket: body, fins, window".</td><td>To write the answer and check each step. Not stored on our server.</td></tr>
 <tr><td><b>Picture of the design.</b> One picture of the Tinkercad tab, never other tabs. Only if pictures are on, and only when needed.</td><td>To answer a question about how the design looks, or to check a step. Not stored.</td></tr>
 <tr><td><b>Nickname or initials.</b> Optional. Typed when joining a family or class.</td><td>So the adult can tell children apart. Real names are not needed.</td></tr>
+<tr><td><b>Synced skills.</b> For a linked child: a random child profile number, skill levels, counts of practice and hints, practice days, and anonymous design markers.</td><td>To continue learning across computers and browser profiles. No project titles, questions or chats are included. A child code links another copy to the same profile. Only its hash is stored.</td></tr>
 <tr><td><b>Learning moments.</b> Only after a family or class code is typed. See below.</td><td>To show the adult what the child practised.</td></tr>
 <tr><td><b>Daily count of answers.</b> And their cost.</td><td>For daily limits, spending caps and billing. The adult sees each child's count.</td></tr>
 <tr><td><b>Network address.</b> Kept only as a scrambled code (a salted hash).</td><td>To limit how many new copies one network can start in a day.</td></tr></table>
@@ -46,7 +47,7 @@
 <p>A parent or teacher can make a family or class. The child types its code into TinkerBuddy's Settings. Only then are learning moments sent to that adult's private dashboard.</p>
 <p>A learning moment says that something happened, and when. For example: a question was asked, a hint was used, a plan was made, a step was checked, a part was finished, or a skill was practised. It never holds what the child typed or said, the answers, or pictures.</p>
 <p>The adult can rename or remove a child. They can set daily AI limits, pause AI answers, and switch voice and pictures on or off. Both start off for classes and on for families.</p>
-<p>The child can leave at any time in Settings. Sharing then stops at once. Moments already sent stay on the dashboard until they are 90 days old. They go sooner if the adult deletes the family or class. To delete one child's moments sooner, write to us.</p>
+<p>The child can leave at any time in Settings. That browser disconnects, clears its cached skills and project memory, and stops sharing. Synced skills remain in the child’s profile for their other connected computers. The adult can remove that child from the dashboard to disconnect all their computers and delete synced skills. Moments already sent stay on the dashboard until they are 90 days old. They go sooner if the adult deletes the family or class. To delete one child's moments sooner, write to us.</p>
 
 <h2>What we get from parents and teachers</h2>
 <ul>
@@ -88,6 +89,7 @@
 <p>This is our data retention policy. We keep data only as long as we need it for the reason we got it. Then we delete it.</p>
 <table><tr><th>what</th><th>why we keep it</th><th>deleted</th></tr>
 <tr><td>Questions, answers and pictures</td><td>Not kept. Held only while an answer is written.</td><td>At once</td></tr>
+<tr><td>Synced child skills and child profile</td><td>Continue learning on linked computers</td><td>Until the adult removes the child or deletes the family or class, or after 400 days without use. Reset progress clears synced skills on all linked computers when they next connect.</td></tr>
 <tr><td>Learning moments</td><td>To show progress on the dashboard</td><td>After 90 days</td></tr>
 <tr><td>An answer someone reported: the reply, the reason, the skill, the family or class</td><td>To check and fix the answer</td><td>After 90 days</td></tr>
 <tr><td>Daily answer counts and costs</td><td>Limits, spending caps, billing questions</td><td>After 400 days</td></tr>
@@ -102,7 +104,7 @@
 <tr><td>Backup copies</td><td>To recover from a failure</td><td>Overwritten within 30 days</td></tr></table>
 
 <h2>What stays on the computer</h2>
-<p>Settings, skills progress, project plans and the last few lines of chat stay in the browser on that computer. We can't see them. Use Settings → Reset progress, or remove TinkerBuddy, to delete them.</p>
+<p>Settings, project plans and the last few lines of chat stay in the browser on that computer. Skill progress also syncs to the connected child’s profile so it follows them across computers and browser profiles. Use Settings → Reset progress to clear that child’s skills on all linked computers; offline copies clear when they next connect. Removing the extension clears only its local copy. The adult can remove the child or delete the family or class from the dashboard to delete synced skills.</p>
 
 <h2>AI, and what TinkerBuddy tells children</h2>
 <p>TinkerBuddy uses AI. It tells children it is a computer helper, not a person. It is told to answer only about building in Tinkercad. It must never do the design for the child. It must refuse unsafe requests, such as weapons or personal details. If a child says they are hurt, scared or bullied, it tells them kindly to talk to a trusted adult. We test this before every release.</p>

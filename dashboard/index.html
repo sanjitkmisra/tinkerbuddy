@@ -155,7 +155,7 @@ function render(){
   $('csub').textContent = state.students.length + (fam ? ' child' : ' student') + (state.students.length === 1 ? '' : 's') + ' linked';
   $('join').textContent = c.joinCode;
   $('joinLabel').textContent = fam ? 'Family code' : 'Class code';
-  $('joinHow').textContent = 'Type it in TinkerBuddy → Settings → ' + (fam ? 'Family' : 'Class') + ' code';
+  $('joinHow').textContent = 'For a new child, type it in TinkerBuddy → Settings → ' + (fam ? 'Family' : 'Class') + ' code';
   $('peopleTitle').textContent = fam ? 'Children' : 'Students';
   var tiles = $('tiles'); tiles.textContent = '';
   [[w.activeStudents + ' / ' + state.students.length, fam ? 'designing this week' : 'students active this week'], [w.minutes, 'minutes designing'], [w.steps, 'steps checked'], [w.partsFinished, 'project parts finished'], [usd(state.aiTodayUsd) + ' / ' + usd(c.classDailyUsd), 'AI cost today / limit']]
@@ -164,7 +164,8 @@ function render(){
   var tb = $('students'); tb.textContent = '';
   state.students.forEach(function(s){
     var tr = el('tr', null, 'st');
-    [s.name, s.lastActive || '—', s.minutes, s.steps, s.hintsPerStep === null ? '—' : s.hintsPerStep, s.independence === null ? '—' : Math.round(s.independence * 100) + '%', s.partsFinished].forEach(function(v){ tr.appendChild(el('td', v)); });
+    var nameCell = el('td'), nameButton = el('button', s.name, 'ghost'); nameButton.setAttribute('aria-expanded', String(!!open[s.installId])); nameButton.onclick = function(e){ e.stopPropagation(); open[s.installId] = !open[s.installId]; render(); }; nameCell.appendChild(nameButton); tr.appendChild(nameCell);
+    [s.lastActive || '—', s.minutes, s.steps, s.hintsPerStep === null ? '—' : s.hintsPerStep, s.independence === null ? '—' : Math.round(s.independence * 100) + '%', s.partsFinished].forEach(function(v){ tr.appendChild(el('td', v)); });
     var notes = el('td'); s.flags.forEach(function(f){ notes.appendChild(el('span', f, 'chip')); }); if (!s.flags.length) notes.appendChild(el('span', 'on track', 'chip ok')); tr.appendChild(notes);
     tr.appendChild(el('td', usd(s.aiTodayUsd) + ' / ' + usd(s.dailyCapUsd)));
     tr.onclick = function(){ open[s.installId] = !open[s.installId]; render(); };
@@ -178,8 +179,15 @@ function render(){
       var bn = el('button', 'Rename', 'ghost'); bn.onclick = function(){ update({student:{installId:s.installId, nickname: nn.value}}); }; r.appendChild(bn);
       var cap = el('input'); cap.type = 'number'; cap.step = '0.05'; cap.min = '0'; cap.max = '2'; cap.value = s.dailyCapUsd; cap.setAttribute('aria-label', 'Daily AI limit for this child'); r.appendChild(cap);
       var bc = el('button', 'Set daily limit', 'ghost'); bc.onclick = function(){ update({student:{installId:s.installId, dailyUsd: Number(cap.value)}}); }; r.appendChild(bc);
-      var br = el('button', 'Remove from ' + (fam ? 'family' : 'class'), 'danger'); br.onclick = function(){ if (confirm('Remove ' + s.name + '? Their TinkerBuddy keeps working, but stops sending learning moments here.')) update({student:{installId:s.installId, remove:true}}, 'Removed.'); }; r.appendChild(br);
-      d.appendChild(r); td.appendChild(d); dtr.appendChild(td); tb.appendChild(dtr);
+      var br = el('button', 'Remove from ' + (fam ? 'family' : 'class'), 'danger'); br.onclick = function(){ if (confirm('Remove ' + s.name + '? This disconnects every computer for this child and deletes synced skills. Built-in lessons still work.')) update({student:{installId:s.installId, remove:true}}, 'Removed.'); }; r.appendChild(br);
+      var pair = el('button', 'Use on another computer', 'ghost'), pairMsg = el('p', '', 'sub'); pairMsg.setAttribute('role','status');
+      pair.onclick = function(){ pair.disabled = true; pairMsg.textContent = 'Creating a child code…';
+        api('/v1/dash/learner-code', {studentId:s.installId}, {'x-tb-access':access}).then(function(j){
+          pair.disabled = false;
+          pairMsg.textContent = j.ok ? 'Child code for ' + s.name + ': ' + j.code + '. On the other computer or browser profile, install TinkerBuddy and enter this code on the welcome page. Learning and daily answers stay with this child. Keep this code private. Creating a new code replaces the previous code; connected computers stay connected.' : 'Could not create a code. Try again.';
+        }).catch(function(){ pair.disabled = false; pairMsg.textContent = 'Could not reach TinkerBuddy. Try again.'; });
+      }; r.appendChild(pair);
+      d.appendChild(r); d.appendChild(pairMsg); td.appendChild(d); dtr.appendChild(td); tb.appendChild(dtr);
     }
   });
   if (!state.students.length) { var tr0 = el('tr'), td0 = el('td', fam ? 'No child linked yet.' : 'No students yet.'); td0.colSpan = 9; tr0.appendChild(td0); tb.appendChild(tr0); }
