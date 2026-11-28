@@ -123,7 +123,7 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
     <h1>The design coach that <em>never does it for them.</em></h1>
     <p class="lead">TinkerBuddy sits inside Tinkercad. It helps your child plan their build, rings the exact button to press, notices when each step is done and explains why. They do every click themselves.</p>
     <div class="cta"><a class="btn btn-primary" href="#start">Start free</a><a class="btn btn-ghost" id="downloadLink" href="https://www.tinkerbuddy.app/install/">Download for Chrome or Edge</a></div>
-    <p class="sub">Try the free tier today. An adult installs this early version in a few steps. No card needed.</p>
+    <p class="sub">1. An adult signs up free. 2. Install the extension. 3. Paste the family code. No child login or payment card.</p>
     <div class="trust"><span>No student accounts</span><span>No ads</span><span>Never stores what kids type or say</span></div>
   </div>
   <div class="shot">
@@ -193,12 +193,14 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
     </div>
     <div class="card hidden" id="done">
       <h3 style="font-size:26px">You’re set up 🎉</h3>
-      <p><b id="whoCode">Family code</b> — your child types this in TinkerBuddy → Settings:</p><div class="secret" id="join"></div>
+      <p><b id="whoCode">Family code</b> — paste this into the extension’s setup page:</p><div class="secret" id="join"></div>
+      <button class="btn btn-primary" id="copyFamily" type="button">Copy family or class code</button>
+      <p><a class="btn btn-ghost" id="setupDownloadLink" href="https://www.tinkerbuddy.app/install/#download">Next: download and install</a></p>
       <p><b>Your private dashboard code</b> — for you only. Save it now; we can’t show it again:</p><div class="secret" id="access"></div>
       <button class="btn btn-ghost" id="copy" type="button">Copy both</button>
       <ol>
         <li><a id="installLink" href="https://www.tinkerbuddy.app/install/">Download and install TinkerBuddy</a> in Chrome or Edge, then open a Tinkercad design and click the TinkerBuddy button.</li>
-        <li>In TinkerBuddy’s Settings, type the <span id="whoCode2">family</span> code (and initials if you like), then Join.</li>
+        <li>The extension opens a setup page. Paste your <span id="whoCode2">family</span> code and click <b>Connect TinkerBuddy</b>. No email or password needed in the extension.</li>
         <li>Open your <a id="dashLink" href="dashboard">dashboard</a> and enter your private code.</li>
       </ol>
     </div>
@@ -228,6 +230,7 @@ var api = window.TB_API || location.pathname.replace(/\/(signup|start)\/?$/, '')
 var site = window.TB_SITE || api;
 var $ = function(id){ return document.getElementById(id); };
 ['downloadLink','installLink'].forEach(function(id){ $(id).href = (window.TB_SITE || 'https://www.tinkerbuddy.app') + '/install/'; });
+$('setupDownloadLink').href = (window.TB_SITE || 'https://www.tinkerbuddy.app') + '/install/#download';
 ['privacyLink','privacyLink2','privacyLink3','privacyLink4'].forEach(function(id){ $(id).href = site + '/privacy'; });
 ['termsLink','termsLink2'].forEach(function(id){ $(id).href = site + '/terms'; });
 $('safetyLink').href = site + '/safety';
@@ -277,5 +280,6 @@ if (confirmLink) {
     .catch(function(){ $('msg').className = 'err'; $('msg').textContent = 'Couldn’t reach TinkerBuddy. Reload this page to try again.'; });
 }
 $('copy').onclick = function(){ navigator.clipboard.writeText('TinkerBuddy ' + $('whoCode').textContent + ': ' + $('join').textContent + '\nPrivate dashboard code: ' + $('access').textContent).then(function(){ $('copy').textContent = 'Copied'; }); };
+$('copyFamily').onclick = function(){ navigator.clipboard.writeText($('join').textContent).then(function(){ $('copyFamily').textContent = 'Code copied'; }).catch(function(){ $('copyFamily').textContent = 'Select and copy the code above'; }); };
 })();
 </script></body></html>
