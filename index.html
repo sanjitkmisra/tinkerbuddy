@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TinkerBuddy — an AI design coach for Tinkercad</title><link rel="icon" href="https://www.tinkerbuddy.app/icon-128.png">
-<meta name="description" content="TinkerBuddy coaches kids inside Tinkercad: plans their project, points at the right tool, checks each step and explains why. Never does it for them.">
-<meta property="og:title" content="TinkerBuddy — the design coach that never does it for them">
-<meta property="og:description" content="An AI coach inside Tinkercad for kids 8–14. Plans the build, rings the right button, checks each step. Free for families and classes.">
+<title>TinkerBuddy · 3D design lessons for Tinkercad</title><link rel="icon" href="https://www.tinkerbuddy.app/icon-128.png">
+<meta name="description" content="Explore 111 classroom models for Tinkercad. Choose an age range, print a build sheet, assign practice and see where students need help.">
+<meta property="og:title" content="Teach 3D design in Tinkercad with TinkerBuddy">
+<meta property="og:description" content="Try a model, change the challenge for your class and download a lesson plan. Built for teachers and families.">
 <style>
 :root{--ink:#252044;--ink2:#3a3366;--sub:#5b5878;--line:#e4e2f3;--bg:#f8f8fc;--indigo:#5048e5;--indigo5:#6366f1;--lav:#c4b5fd;--lav1:#f1edff;--amber:#fbbf24;--amber1:#fff6dc;--cyan:#67e8f9;--green:#22c55e;
 --display:"Bricolage Grotesque",ui-rounded,system-ui,sans-serif;--body:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;--r:20px;--shadow:0 1px 2px rgba(37,32,68,.06),0 8px 24px rgba(37,32,68,.08);--shadow2:0 2px 4px rgba(37,32,68,.06),0 24px 60px rgba(37,32,68,.16)}
@@ -18,34 +18,69 @@ h2{font-size:clamp(30px,4vw,42px);font-weight:800}h3{font-size:21px;font-weight:
 .btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;transform:none}
 .btn-primary{background:var(--indigo);color:#fff;box-shadow:0 6px 18px rgba(80,72,229,.35)}
 .btn-ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-/* nav */
-nav{position:sticky;top:0;z-index:5;background:rgba(248,248,252,.85);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent}
-nav .wrap{display:flex;align-items:center;gap:22px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font:800 21px/1 var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.02em}
-.brand img{width:38px;height:38px}
-nav .links{margin-left:auto;display:flex;gap:22px;align-items:center}
-nav .links a{color:var(--ink2);text-decoration:none;font-weight:600;font-size:15px}
-nav .links a.btn{color:#fff;padding:11px 16px;font-size:15px}
-@media(max-width:760px){nav .links a:not(.btn){display:none}}
-/* hero */
-.hero{position:relative;overflow:hidden;padding:56px 0 72px}
-.hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:780px;height:780px;background:radial-gradient(closest-side,rgba(196,181,253,.55),rgba(196,181,253,0));pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.02fr 1fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(40px,5.6vw,64px);font-weight:800}
-.hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--indigo),#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:20px;color:var(--ink2);margin:20px 0 28px;max-width:34em}
+/* Classroom workbench */
+:root{--bg:#fcfbf7;--indigo:#443dc3;--ink:#201f42;--ink2:#343653;--sub:#53566c;--shadow:0 3px 0 #30295009;--r:14px}
+.wrap{max-width:1180px}
+html{scroll-padding-top:80px}
+.btn{border-radius:9px;line-height:1.22}
+.btn-primary{box-shadow:none;background:var(--indigo)}.btn-primary:hover{background:#322ca3}
+.btn-ghost{box-shadow:inset 0 0 0 1px #babacb}
+:focus-visible{outline:3px solid #193ac4;outline-offset:4px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #dbdad6}
+nav .wrap,.brand,nav .links{display:flex;align-items:center}
+nav .wrap{gap:35px;min-height:74px}
+.brand{gap:9px;font:800 24px/1 var(--display);color:var(--ink);text-decoration:none;letter-spacing:-.04em}
+.brand img{width:40px;height:40px}
+nav .links{flex:1;gap:28px}
+nav .links a{color:var(--ink2);text-decoration:none;font-weight:650;font-size:15px}
+nav .links a:hover{text-decoration:underline;text-underline-offset:4px}
+nav .links a.login{margin-left:auto}
+nav .links a.btn{color:#fff;padding:12px 17px}
+.hero{padding:54px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:.93fr 1.07fr;gap:52px;align-items:center}
+.hero h1{font-size:clamp(46px,5.1vw,70px);font-weight:800;line-height:1.02;letter-spacing:-.047em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--indigo)}
+.hero p.lead{font-size:clamp(18px,1.5vw,21px);color:var(--ink2);margin:22px 0 26px;line-height:1.54;max-width:24em}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--indigo);font-size:14px;font-weight:750;letter-spacing:.055em;text-transform:uppercase;margin-bottom:18px}
+.kicker:before{content:"";width:38px;height:11px;background:repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px 6px);border-top:2px solid}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--sub);font-size:14.5px;font-weight:600}
-.trust span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px;vertical-align:1px}
-.shot{position:relative}
-.frame{background:#fff;border-radius:18px;box-shadow:var(--shadow2);overflow:hidden;border:1px solid var(--line)}
-.frame .bar{height:30px;background:#f2f1f8;display:flex;align-items:center;gap:6px;padding:0 12px}
-.frame .bar i{width:10px;height:10px;border-radius:50%;background:#dcd9ec}
-.shot .mascot{position:absolute;width:150px;left:-56px;bottom:-40px;filter:drop-shadow(0 14px 22px rgba(37,32,68,.18))}
-.chip{position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:10px 14px;font:700 14px/1.2 var(--body);display:flex;gap:8px;align-items:center}
-.chip.ok{right:-14px;top:38%}.chip.ok b{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px}
-.chip.part{right:22px;top:-16px;background:var(--amber1);box-shadow:0 0 0 1.5px #f3d58a,var(--shadow)}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.shot .mascot{width:110px;left:-10px;bottom:-34px}.chip.ok{right:6px}}
+.homeLink{font-size:15px;color:var(--sub);margin:20px 0 0}
+.homeLink a,.agesLine a,.resource a{text-underline-offset:4px;font-weight:700}
+.workbench{border:1px solid #bfcad6;border-radius:17px;overflow:hidden;background:white;box-shadow:0 5px 0 #172b4610}
+.drawing{background-color:#ecf5ff;background-image:linear-gradient(#96b9d634 1px,transparent 1px),linear-gradient(90deg,#96b9d634 1px,transparent 1px);background-size:22px 22px;background-position:center center;position:relative}
+.drawing-bar,.agesLine{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drawing-bar{padding:14px 20px 0;font:750 18px/1.2 var(--display)}
+.workbench button{background:none;border:0;font:650 14px var(--body);color:var(--ink2);cursor:pointer;min-height:34px;padding:0 10px}
+#resetView{padding:0;display:flex;gap:5px;align-items:center;white-space:nowrap}
+#resetView:hover{text-decoration:underline}
+#resetView span{font-size:21px}
+#modelPreview{width:92%;height:auto;display:block;cursor:grab;touch-action:none;margin:0 auto;filter:drop-shadow(0 12px 6px #19396122)}
+#modelPreview:active{cursor:grabbing}
+.dragTip{font-size:13px;display:block;color:#435672;text-align:center;line-height:1.2}
+#modelChoices,#modelAges{display:flex}
+#modelChoices{gap:8px;justify-content:center;padding:14px 14px 16px}
+#modelChoices button{display:flex;align-items:center;justify-content:center;gap:4px;padding:4px 9px 4px 5px;background:#ffffffcc;border:1px solid #bacbde;border-radius:8px}
+#modelChoices canvas{width:43px;height:auto}
+#modelChoices button[aria-pressed=true],#modelChoices button:hover{border-color:var(--indigo);box-shadow:0 0 0 1px var(--indigo);color:var(--indigo);background:#fff}
+.challenges{border-top:1px solid #c5d4e4;padding:16px 22px 17px}
+#modelAges{align-items:center;gap:2px}
+#modelAges:before{content:"Ages";font-size:14px;font-weight:700;margin-right:4px}
+#modelAges button{border-radius:7px}
+#modelAges button[aria-pressed=true]{background:var(--ink);color:white}
+#modelAges button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.agesLine a{font-size:15px;text-decoration:none}
+.agesLine a:hover{text-decoration:underline}
+#previewTask{margin:10px 0 0;font-size:16px;line-height:1.4;min-height:2.8em}
+.resources{border-block:1px solid #dedbd4;background:#f2f0e9;padding:25px 0}
+.resources .wrap{display:grid;grid-template-columns:1.12fr 1fr 1fr;align-items:center;gap:26px}
+.resources h2{font-size:26px}
+.resource{padding-left:26px;border-left:1px solid #cbc9c2;font-size:17px}
+.resource small,.resources h2 small{font:500 14px/1.45 var(--body);color:var(--sub);display:block;margin-top:4px;letter-spacing:0}
+#experience{padding-top:68px}
+@media(max-width:1040px){nav .wrap,nav .links{gap:18px}.hero .wrap{gap:27px}#modelChoices button{flex-direction:column;padding:5px;min-width:19%}.hero .btn{padding:14px}.agesLine{flex-wrap:wrap}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;max-width:680px}.hero p.lead{max-width:34em}.hero h1{font-size:clamp(42px,8vw,60px)}.hero{padding:38px 0}.resources .wrap{grid-template-columns:1fr 1fr}.resources h2{grid-column:1/-1}.resource{padding:0;border:0}nav .links a.minor{display:none}.hero .kicker{margin-bottom:12px}}
+@media(max-width:680px){.wrap{padding-inline:18px}nav .links a:not(.login,#downloadLink){display:none}nav .links #downloadLink{margin-left:auto}nav .links a.login{margin-left:2px}nav .wrap{min-height:62px}nav .wrap,nav .links{gap:12px}.brand{font-size:19px;gap:5px}.brand img{width:30px;height:30px}nav .links a.btn{padding:10px 12px}nav .links a{font-size:14px}.hero{padding-top:26px}.hero p.lead{margin:14px 0 18px}.cta{gap:9px}.homeLink{margin-top:15px}.hero .btn{padding:13px;font-size:15px}.drawing-bar{font-size:16px;padding:8px 13px 0}.workbench button{font-size:13px}#modelChoices{gap:6px;padding:10px 8px 12px}#modelChoices button{flex:1;padding:3px;gap:0}#modelChoices canvas{width:38px}.challenges{padding:12px}#modelAges button{padding:0 7px}.agesLine a{font-size:14px}.resources .wrap{gap:18px 12px}.resource{font-size:16px}.resources h2{font-size:23px}#experience{padding-top:44px}}
+@media(max-width:390px){nav .links a.btn{display:none}.resource{grid-column:1/-1}.hero h1{font-size:39px}.hero .btn{padding:12px 10px}}
 /* sections */
 section{padding:76px 0}
 .center{text-align:center;max-width:720px;margin:0 auto 42px}
@@ -95,7 +130,7 @@ ol{padding-left:22px}ol li{margin:8px 0}.hidden{display:none!important}
 /* pricing */
 .group{margin-top:26px}.gh{font-size:18px;color:var(--sub);margin:0 0 12px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.plan{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+.plans .plan{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
 .plan.hot{box-shadow:0 0 0 2px var(--indigo),var(--shadow)}
 .plan .price{font:800 34px/1.1 var(--display);margin:10px 0 4px;letter-spacing:-.02em}.plan .price span{font:600 15px var(--body);color:var(--sub);letter-spacing:0}
 .plan ul{padding:0;margin:10px 0 18px;list-style:none;flex:1}.plan li{padding:5px 0 5px 24px;position:relative;color:var(--ink2);font-size:15.5px}
@@ -116,63 +151,94 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
 .tb-tour fieldset{border:0;padding:20px;margin:0;min-width:0}.tb-tour legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tb-tour .tour-choice{position:absolute;opacity:0;width:1px;height:1px}.tb-tour .tour-tab{display:inline-block;padding:10px 18px;border-radius:999px;font-size:16px;font-weight:750;cursor:pointer;background:#f4f2fb;margin:0 5px 18px 0}
 .tb-tour .tour-choice:checked+label{background:#5048e5;color:#fff}.tb-tour .tour-choice:focus-visible+label{outline:3px solid #252044;outline-offset:3px}
-.tb-tour .tour-panel{display:none;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}.tb-tour #tour-kids:checked~.tour-panels .tour-kids,.tb-tour #tour-parents:checked~.tour-panels .tour-parents,.tb-tour #tour-how:checked~.tour-panels .tour-how{display:grid}
+.tb-tour .tour-panel{display:none;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center}.tb-tour #tour-teacher:checked~.tour-panels .tour-teacher,.tb-tour #tour-kids:checked~.tour-panels .tour-kids,.tb-tour #tour-parents:checked~.tour-panels .tour-parents,.tb-tour #tour-how:checked~.tour-panels .tour-how{display:grid}
+.tb-tour .tour-teacher figure>img{width:auto;max-width:100%;height:auto;margin:auto;object-fit:contain}
+.tb-tour .tour-teacher figure{padding:18px 8px;background:#edf4fa;border-radius:14px;text-align:center}
+.tb-tour .tour-teacher ol{padding-left:20px}.tb-tour .tour-teacher li{padding-left:4px}
+.tb-tour .tour-teacher li::marker{color:var(--indigo);font-weight:800}
 .tb-tour h3{font-size:26px;margin:8px 0 14px;line-height:1.15}.tb-tour p{font-size:16px;line-height:1.55;margin:8px 0}.tb-tour .tour-kicker{color:#5048e5;font-weight:750;font-size:14px}.tb-tour figure{margin:0}.tb-tour figure>img{display:block;width:100%;height:280px;object-fit:cover;border:1px solid #dedbed;border-radius:14px}.tb-tour figcaption{font-size:13px;color:#5b5878;margin-top:8px;line-height:1.4}
 .tb-tour ul{padding-left:20px;font-size:16px;line-height:1.6}.tb-tour li{margin:7px 0}.tb-tour .tour-note{font-size:14px;color:#5b5878}.tb-tour .tour-sample{padding:20px;background:#f8f7fd;border:1px solid #dedbed;border-radius:16px}.tb-tour .tour-sample-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:16px}.tb-tour .tour-tag{background:#e7f5ed;color:#226242;border-radius:20px;padding:4px 9px;font-size:13px;white-space:nowrap}.tb-tour .tour-sample table{width:100%;border-collapse:collapse;font-size:14px}.tb-tour .tour-sample th{text-align:left;color:#5b5878;font-weight:500}.tb-tour .tour-sample td,.tb-tour .tour-sample th{padding:10px 5px;border-bottom:1px solid #e3e1ef}.tb-tour .tour-control{display:block;margin:16px 0 8px;font-size:15px;cursor:pointer}.tb-tour input[type=checkbox]{accent-color:#5048e5;width:17px;height:17px;vertical-align:middle;margin-right:7px}.tb-tour .tour-pause-on{display:none}.tb-tour .tour-control:has(input:checked)+.tour-status .tour-pause-on{display:inline}.tb-tour .tour-control:has(input:checked)+.tour-status .tour-pause-off{display:none}.tb-tour .tour-status{font-size:14px;color:#5b5878}.tb-tour details{box-shadow:none;background:white;border:1px solid #dedbed;border-radius:10px;padding:12px;margin:12px 0 0}.tb-tour summary{font:650 15px/1.4 Figtree,system-ui,sans-serif;cursor:pointer;display:list-item;list-style:revert}.tb-tour summary:after{content:none}.tb-tour .tour-method{display:grid;gap:8px;padding:18px;border-radius:16px;background:#f4f2fb}.tb-tour .tour-method div{display:grid;grid-template-columns:85px 1fr;gap:14px;padding:10px;border-bottom:1px solid #dedbed;font-size:15px;line-height:1.45}.tb-tour .tour-method div:last-child{border:0}.tb-tour .tour-method b{color:#5048e5}
 .setup-preview{max-width:420px;margin:18px auto;padding:24px;border:1px solid #dedbed;border-radius:18px;background:#faf9ff;color:#252044}.setup-preview p{font-size:15px}.setup-preview .sample-field{display:block;border:1px solid #aaa4ce;padding:12px;border-radius:10px;background:white;font:600 20px ui-monospace,monospace;letter-spacing:2px}.setup-preview .sample-button{display:inline-block;background:#5048e5;color:white;padding:10px 16px;border-radius:10px;margin:12px 0;font-size:16px;font-weight:700}.setup-preview figcaption{font-size:13px;color:#5b5878}
-@media(max-width:700px){.tb-tour fieldset{padding:15px}.tb-tour .tour-tab{padding:9px 13px;font-size:15px}.tb-tour .tour-panel{grid-template-columns:1fr;gap:16px}.tb-tour figure>img{height:200px;object-position:50% 15%}.tb-tour h3{font-size:23px}.tb-tour .tour-sample{padding:14px}.tb-tour .tour-method div{grid-template-columns:75px 1fr;gap:8px}}
+@media(max-width:700px){.tb-tour fieldset{padding:15px}.tb-tour .tour-tab{padding:9px 13px;font-size:15px}.tb-tour .tour-panel{grid-template-columns:1fr;gap:16px}.tb-tour figure>img{height:200px;object-position:50% 15%}.tb-tour .tour-teacher figure>img{width:auto;max-width:100%;height:auto;margin:auto;object-fit:contain}
+.tb-tour .tour-teacher figure{padding:18px 8px;background:#edf4fa;border-radius:14px;text-align:center}
+.tb-tour .tour-teacher ol{padding-left:20px}.tb-tour .tour-teacher li{padding-left:4px}
+.tb-tour .tour-teacher li::marker{color:var(--indigo);font-weight:800}
+.tb-tour h3{font-size:23px}.tb-tour .tour-sample{padding:14px}.tb-tour .tour-method div{grid-template-columns:75px 1fr;gap:8px}}
 
 </style><style>@font-face{font-family:Figtree;font-style:normal;font-display:swap;font-weight:300 900;src:url(https://www.tinkerbuddy.app/assets/figtree.woff2) format('woff2')}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;src:url(https://www.tinkerbuddy.app/assets/bricolage.woff2) format('woff2')}</style></head><body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img src="assets/mark.svg" alt="" onerror="this.remove()">TinkerBuddy</a>
-  <div class="links"><a href="#experience">See it in action</a><a href="#who">Families &amp; classes</a><a href="#privacy">Privacy</a><a href="#pricing">Pricing</a><a href="#start" class="btn btn-primary">Start free</a></div>
+  <div class="links"><a href="library/">Model library</a><a href="schools/">Schools</a><a class="minor" href="#pricing">Pricing</a><a href="install/" id="downloadLink">Install</a><a class="login" href="dashboard/">Dashboard</a><a href="#start" class="btn btn-primary">Start free</a></div>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <div>
-    <span class="eyebrow">AI design coach for Tinkercad · ages 8–14</span>
-    <h1>The design coach that <em>never does it for them.</em></h1>
-    <p class="lead">TinkerBuddy sits inside Tinkercad. It helps your child plan their build, rings the exact button to press, notices when each step is done and explains why. They do every click themselves.</p>
-    <div class="cta"><a class="btn btn-primary" href="#start">Start free</a><a class="btn btn-ghost" href="#experience">See the experience</a><a class="btn btn-ghost" id="downloadLink" href="https://www.tinkerbuddy.app/install/">Download for Chrome or Edge</a></div>
-    <p class="sub">1. An adult signs up free. 2. Install the extension. 3. Paste the family code. No child login or payment card.</p>
-    <div class="trust"><span>No student accounts</span><span>No ads</span><span>No child chat history on our server</span></div>
+  <div class="intro plan">
+    <div class="kicker">3D design lessons</div>
+    <h1>Teach kids to build in <em>Tinkercad.</em></h1>
+    <p class="lead">Pick a model and adjust the challenge for your class. Students build each part themselves, with a guide beside their work.</p>
+    <div class="cta"><a class="btn btn-primary" href="library/">Browse 111 models</a><a class="btn btn-ghost" href="#start" data-kind="class">Start a class</a></div>
+    <p class="homeLink">Teaching at home? <a href="#start" data-kind="family">Set up a free family</a></p>
   </div>
-  <div class="shot">
-    <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="assets/points.jpg" alt="TinkerBuddy ringing the Align button in Tinkercad, with a speech bubble saying Click the Align button to show the alignment dots" onerror="this.remove()"></div>
-    <div class="chip part">Part 2 of 4 · Wings</div>
-    <div class="chip ok"><b>✓</b>Step checked</div>
-    <img class="mascot" src="assets/mascot-happy.svg" alt="" onerror="this.remove()">
-  </div>
+  <div class="workbench" role="group" aria-label="Try a project">
+    <div class="drawing">
+      <div class="drawing-bar"><strong id="previewTitle" aria-live="polite">Twin Stack Toy Engine</strong><button type="button" id="resetView"><span aria-hidden="true">↺</span> Reset view</button></div>
+      <canvas id="modelPreview" width="800" height="416" role="img" tabindex="0" aria-label="Toy engine"></canvas>
+      <span class="dragTip">Drag to rotate</span>
+      <div id="modelChoices" role="group" aria-label="Choose a project">
+      <button type="button"><canvas width="96" height="68" aria-hidden="true"></canvas>Train</button><button type="button"><canvas width="96" height="68" aria-hidden="true"></canvas>Robot</button><button type="button"><canvas width="96" height="68" aria-hidden="true"></canvas>Bus</button><button type="button"><canvas width="96" height="68" aria-hidden="true"></canvas>Helicopter</button>
+      </div>
+    </div>
+    <div class="challenges">
+      <div class="agesLine"><div id="modelAges" role="group" aria-label="Teaching age">
+      <button type="button" data-age="early">7–9</button><button type="button" data-age="middle">10–12</button><button type="button" data-age="teen">13+</button>
+      </div><a id="openProject" href="library/">Open build sheet <span aria-hidden="true">→</span></a></div>
+      <p id="previewTask" aria-live="polite">Measure the gap between the smokestacks. How is that different from the distance between their centers?</p>
+    </div>
+  </div><script src="assets/preview.js" defer></script>
 </div></header>
 
+<section id="materials" class="resources"><div class="wrap">
+  <h2>Ready for your next class<small>333 lesson plans across 13 themes</small></h2>
+  <div class="resource"><a href="downloads/tinkerbuddy-project-cards.pdf">Print project cards ↓</a><small>One page per model · PDF</small></div>
+  <div class="resource"><a download href="downloads/tinkerbuddy-model-library.zip">Get the classroom kit ↓</a><small>Offline library, plans and STL files · ZIP</small></div>
+</div></section>
 
-<section id="experience" style="padding-top:20px"><div class="wrap">
-<div class="center"><span class="eyebrow">Take a look inside</span><h2>A little helper for them. A clear view for you.</h2><p>Choose a view. See the experience before you install anything.</p></div>
+
+<section id="experience" ><div class="wrap">
+<div class="center"><h2>From a drawing to a lesson</h2><p>See how a teacher plans a build and how students practice in Tinkercad.</p></div>
 <div class="tb-tour"><fieldset><legend>Choose a product preview</legend>
-<input class="tour-choice" type="radio" name="product-tour" id="tour-kids" checked><label class="tour-tab" for="tour-kids">For kids</label>
+<input class="tour-choice" type="radio" name="product-tour" id="tour-teacher" checked><label class="tour-tab" for="tour-teacher">For teachers</label>
+<input class="tour-choice" type="radio" name="product-tour" id="tour-kids"><label class="tour-tab" for="tour-kids">For kids</label>
 <input class="tour-choice" type="radio" name="product-tour" id="tour-parents"><label class="tour-tab" for="tour-parents">For parents</label>
 <input class="tour-choice" type="radio" name="product-tour" id="tour-how"><label class="tour-tab" for="tour-how">How it works</label>
 <div class="tour-panels">
-<div class="tour-panel tour-kids"><figure><img src="assets/points.jpg" width="1280" height="800" loading="lazy" alt="A Tinkercad rocket with TinkerBuddy’s small coach bubble and an amber ring around the Align tool"><figcaption>Product screenshot · an example Tinkercad project.</figcaption></figure><div><span class="tour-kicker">Their idea. Their work.</span><h3>Help at the moment they need it.</h3><ul><li>Ask a question about what they’re building.</li><li>Follow a highlight to a real tool in the editor.</li><li>Do the step themselves and practise a new skill.</li></ul><p class="tour-note">The helper can tuck away while they build. It cannot click, drag or change the design for them.</p></div></div>
-<div class="tour-panel tour-parents"><figure><div class="tour-sample"><div class="tour-sample-head"><b>The Example Family</b><span class="tour-tag">Free family</span></div><table><caption style="text-align:left;font-size:14px;margin-bottom:8px">Children · this week</caption><thead><tr><th>Child</th><th>Minutes</th><th>Steps checked</th></tr></thead><tbody><tr><td>Alex</td><td>12</td><td>4</td></tr><tr><td>Sam</td><td>8</td><td>3</td></tr></tbody></table><label class="tour-control"><input type="checkbox">Try preview: pause AI answers</label><div class="tour-status" aria-live="polite"><span class="tour-pause-off">AI answers active in this example.</span><span class="tour-pause-on">AI answers paused in this example. Built-in lessons stay available.</span></div><details><summary>Use on another computer</summary><p>On your real dashboard, select your child to create a private child code. Enter it in the other extension to share their skills and daily allowance.</p></details></div><figcaption>Illustrated parent view · fictional names and activity. Preview controls affect this example only.</figcaption></figure><div><span class="tour-kicker">Their learning. Your oversight.</span><h3>See progress without reading their chats.</h3><ul><li>Separate profiles and learning history for each child.</li><li>See practised skills and learning moments.</li><li>Pause AI, set safety limits, and manage voice or workspace pictures.</li></ul><p class="tour-note">Skills follow a linked child across computers. Project plans and recent chats stay in each browser. Free means no card and no charges.</p></div></div>
-<div class="tour-panel tour-how"><div class="tour-method"><div><b>Observe</b><span>Read selected shapes, available tools and editor state while the helper is awake.</span></div><div><b>Guide</b><span>Use the question, project context and skill history to suggest a manageable next step.</span></div><div><b>Check</b><span>Validate tool highlights and use editor action evidence to check supported steps.</span></div><div><b>Remember</b><span>Record practised techniques in the child’s skill profile.</span></div></div><div><span class="tour-kicker">AI + editor awareness + a skills curriculum</span><h3>Coaching that follows the work.</h3><p>The AI explains. The software grounds guidance in the editor, tracks practice and keeps the child in control.</p><p>Hints can build on skills they’ve already practised, instead of starting from scratch each time.</p><details><summary>What still needs a human?</summary><p>The AI and action detection can make mistakes. Some steps need the child to confirm; the helper cannot prove every detail of a 3D model is correct. Start with an adult nearby.</p></details></div></div>
+<div class="tour-panel tour-teacher">
+<figure><img src="assets/learner-guide.png" width="336" loading="lazy" alt="Solar satellite guide showing a front view, the first panel and a ruler check"><figcaption>A student’s build guide in the extension</figcaption></figure>
+<div><h3>Build a satellite with two matching panels</h3>
+<ol><li>Choose the solar satellite in the library. Set the teaching age and how familiar the class is with Tinkercad.</li>
+<li>Show the first panel. Have students measure its width from above and its height from the front.</li>
+<li>Assign a lesson on making matching parts. Ask students to demonstrate the second panel on their own.</li></ol>
+<a href="library/?model=solar-satellite&amp;age=early">Try the satellite lesson →</a></div></div>
+<div class="tour-panel tour-kids"><figure><img src="assets/points.jpg" width="1280" height="800" loading="lazy" alt="A Tinkercad rocket with TinkerBuddy’s small coach bubble and an amber ring around the Align tool"><figcaption>Product screenshot · an example Tinkercad project.</figcaption></figure><div><span class="tour-kicker">In the Tinkercad editor</span><h3>Find the right tool.</h3><ul><li>Ask a question about what they’re building.</li><li>Follow a highlight to a real tool in the editor.</li><li>Do the step themselves and practice a new skill.</li></ul><p class="tour-note">The helper can tuck away while they build. It cannot click, drag or change the design for them.</p></div></div>
+<div class="tour-panel tour-parents"><figure><div class="tour-sample"><div class="tour-sample-head"><b>The Example Family</b><span class="tour-tag">Free family</span></div><table><caption style="text-align:left;font-size:14px;margin-bottom:8px">Children · this week</caption><thead><tr><th>Child</th><th>Minutes</th><th>Steps checked</th></tr></thead><tbody><tr><td>Alex</td><td>12</td><td>4</td></tr><tr><td>Sam</td><td>8</td><td>3</td></tr></tbody></table><label class="tour-control"><input type="checkbox">Pause AI answers in this example</label><div class="tour-status" aria-live="polite"><span class="tour-pause-off">AI answers active in this example.</span><span class="tour-pause-on">AI answers paused in this example. Built-in lessons stay available.</span></div><details><summary>Use on another computer</summary><p>On your real dashboard, select your child to create a private child code. Enter it in the other extension to share their skills and daily allowance.</p></details></div><figcaption>Illustrated parent view · fictional names and activity. Preview controls affect this example only.</figcaption></figure><div><span class="tour-kicker">Their learning. Your oversight.</span><h3>See progress without reading their chats.</h3><ul><li>Separate profiles and learning history for each child.</li><li>See practiced skills and learning moments.</li><li>Pause AI, set safety limits, and manage voice or workspace pictures.</li></ul><p class="tour-note">Skills follow a linked child across computers. Project plans and recent chats stay in each browser. Free means no card and no charges.</p></div></div>
+<div class="tour-panel tour-how"><div class="tour-method"><div><b>Observe</b><span>Read selected shapes, available tools and editor state while the helper is awake.</span></div><div><b>Guide</b><span>Use the question, project context and skill history to suggest a manageable next step.</span></div><div><b>Check</b><span>Validate tool highlights and use editor action evidence to check supported steps.</span></div><div><b>Remember</b><span>Record practiced techniques in the child’s skill profile.</span></div></div><div><span class="tour-kicker">AI + editor awareness + a skills curriculum</span><h3>Coaching that follows the work.</h3><p>The AI explains. The software grounds guidance in the editor, tracks practice and keeps the child in control.</p><p>Hints can build on skills they’ve already practiced, instead of starting from scratch each time.</p><details><summary>What still needs a human?</summary><p>The AI and action detection can make mistakes. Some steps need the child to confirm; the helper cannot prove every detail of a 3D model is correct. Start with an adult nearby.</p></details></div></div>
 </div></fieldset></div>
 </div></section>
 
 <section id="who" style="padding-top:20px"><div class="wrap">
-  <div class="center"><span class="eyebrow">For families and classes</span><h2>See their progress, not their private words.</h2><p>Give your child or class a short code. You get a private dashboard of learning moments. Never what they type or say.</p></div>
+  <div class="center"><span class="eyebrow">For families and classes</span><h2>See who needs another try.</h2><p>An adult-provided code connects each learner profile. The dashboard shows structured learning moments, not a chat transcript. Reported replies are a separate review record.</p></div>
   <div class="two">
-    <div class="aud"><h3>For families</h3><ul><li>Free for up to 2 children, with a daily AI limit</li><li>Skills they’ve practised and parts they’ve finished</li><li>Pause AI answers, switch voice or pictures off</li><li>Works in Chrome and Microsoft Edge on a laptop or desktop</li></ul><div class="dash"><img src="assets/welcome.jpg" alt="TinkerBuddy welcoming a learner back to their project, with the next part to build" style="object-position:30% 60%" onerror="this.parentNode.remove()"></div></div>
-    <div class="aud teach"><h3>For teachers</h3><ul><li>Students connect with an adult-provided code. No student emails or passwords</li><li>Who’s stuck, hints per step, skills across the class</li><li>Class-wide AI limits, pause, voice and picture switches</li></ul><div class="dash"><img src="assets/dashboard.jpg" alt="Teacher dashboard with minutes, steps checked and a skills grid" onerror="this.parentNode.remove()"></div></div>
+    <div class="aud"><h3>For families</h3><ul><li>Free for up to 2 children, with a daily AI limit</li><li>Skills they’ve practiced and parts they’ve finished</li><li>Pause AI answers, switch voice or pictures off</li><li>Works in Chrome and Microsoft Edge on a laptop or desktop</li></ul><div class="dash"><img src="assets/welcome.jpg" alt="TinkerBuddy welcoming a learner back to their project, with the next part to build" style="object-position:30% 60%" onerror="this.parentNode.remove()"></div></div>
+    <div class="aud teach"><h3>For teachers</h3><ul><li>Students connect learner profiles with a code, without a child email or password</li><li>Assign practice to one student, a group or the class</li><li>See who finished with help and who finished independently</li></ul><div class="dash"><img src="assets/teacher-review.png" loading="lazy" alt="Test class showing one finish with help, two independent finishes and a suggested follow-up on wall height" onerror="this.parentNode.remove()"></div><p class="sub">Example class. Ask students to show their design and explain how they checked it. <a href="assets/teacher-review.png">Enlarge screenshot</a></p><a href="schools/">Plan your first class →</a></div>
   </div>
 </div></section>
 
 <section id="privacy" style="padding-top:20px"><div class="wrap"><div class="privacy">
   <span class="eyebrow" style="background:rgba(255,255,255,.1);color:#cfcaff">Privacy first</span>
-  <h2>Built for kids, so we keep almost nothing.</h2>
+  <h2>Know what is saved and shared.</h2>
   <div class="grid4">
-    <div class="p"><b>No child logins</b><span>No names, emails or passwords from children. A code links them to you.</span></div>
-    <div class="p"><b>Skills sync, chats stay local</b><span>Skill progress follows their profile. Project plans and recent chats stay in their browser. Our server keeps only AI answers someone reports for review.</span></div>
+    <div class="p"><b>Code-based child profiles</b><span>Children need no email or password. An adult-provided code connects their profile. A nickname or initials is optional.</span></div>
+    <div class="p"><b>Local chat, synced skills</b><span>The browser saves limited chat and project memory. Questions and recent context go to the AI provider for counting and answers. Linked skills, activity, usage and reported replies are stored separately.</span></div>
     <div class="p"><b>No ads or selling</b><span>No tracking across websites. No AI training on children’s data.</span></div>
     <div class="p"><b>Deleted on time</b><span>Learning moments are deleted after 90 days. Leave or remove at any time.</span></div>
   </div>
@@ -180,12 +246,12 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
 </div></div></section>
 
 <section id="pricing" style="padding-top:20px"><div class="wrap">
-  <div class="center" style="margin-bottom:10px"><span class="eyebrow">Pricing</span><h2>Free to start. Simple when you grow.</h2><p>Limits count AI answers, so costs stay predictable. The offline lessons always work, even after the day’s answers are used.</p></div>
-  <div class="group"><h3 class="gh">For families</h3><div class="plans"><div class="plan hot"><h3>Free family</h3><div class="price">$0<span></span></div><ul><li>Up to 2 children</li><li>Up to 15 AI answers each a day</li><li>Daily and shared safety budgets can pause AI earlier; built-in lessons stay available</li><li>Private dashboard of learning moments</li><li>Pause AI, voice and picture switches</li></ul><a class="btn btn-primary" href="#start" data-kind="family">Start free</a></div><div class="plan"><h3>Family</h3><div class="price">$79<span> a year</span></div><ul><li>Up to 4 children</li><li>40 AI answers each a day</li><li>Everything in Free</li><li>Cancel any time</li><li>Founding families: <b>$59 a year</b> with code <b>FOUNDING</b> (first 100)</li></ul><a class="btn btn-ghost" href="#start" data-kind="family">Start free · paid plans open soon</a></div></div></div><div class="group"><h3 class="gh">For classes and schools</h3><div class="plans"><div class="plan hot"><h3>Free class pilot</h3><div class="price">$0<span> for 6 weeks</span></div><ul><li>Up to 35 students</li><li>20 AI answers each a day</li><li>The 6 weeks start when the first student joins</li><li>No student emails or passwords</li></ul><a class="btn btn-primary" href="#start" data-kind="class">Start a pilot</a></div><div class="plan"><h3>Teacher</h3><div class="price">$299<span> a year per teacher</span></div><ul><li>Up to 150 students across all your classes</li><li>20 AI answers each a day</li><li>Everything in the pilot, all year</li><li>Founding discounts for early classrooms: just ask</li></ul><a class="btn btn-ghost" href="#start" data-kind="class">Start free · paid plans open soon</a></div><div class="plan"><h3>School</h3><div class="price">By invoice<span></span></div><ul><li>Up to 200 students</li><li>20 AI answers each a day</li><li>About $5 per student a year</li><li>Purchase orders and invoices</li><li>We sign your student data privacy agreement</li></ul><a class="btn btn-ghost" href="privacy" id="schoolLink">Write to us</a></div></div></div>
+  <div class="center" style="margin-bottom:10px"><span class="eyebrow">Pricing</span><h2>Free to start. Simple when you grow.</h2><p>Daily and shared safety budgets can pause AI before the answer limit is reached. Built-in lessons stay available.</p></div>
+  <div class="group"><h3 class="gh">For families</h3><div class="plans"><div class="plan hot"><h3>Free family</h3><div class="price">$0<span></span></div><ul><li>Up to 2 children</li><li>Up to 15 AI answers per child each day</li><li>Private dashboard of learning moments</li><li>Pause AI, voice and picture switches</li></ul><a class="btn btn-primary" href="#start" data-kind="family">Start free</a></div><div class="plan"><h3>Family</h3><div class="price">$79<span> a year</span></div><ul><li>Up to 4 children</li><li>Up to 40 AI answers per child each day</li><li>Everything in Free</li><li>Cancel any time</li><li>Founding families: <b>$59 a year</b> with code <b>FOUNDING</b> (first 100)</li></ul><a class="btn btn-ghost" href="#start" data-kind="family">Start free · paid plans open soon</a></div></div></div><div class="group"><h3 class="gh">For classes and schools</h3><div class="plans"><div class="plan hot"><h3>Free class pilot</h3><div class="price">$0<span> for 6 weeks</span></div><ul><li>Up to 35 students</li><li>Up to 20 AI answers per child each day</li><li>The 6 weeks start when the first student joins</li><li>No student accounts or emails</li></ul><a class="btn btn-primary" href="#start" data-kind="class">Start a pilot</a></div><div class="plan"><h3>Teacher</h3><div class="price">$299<span> a year per teacher</span></div><ul><li>Up to 150 students across all your classes</li><li>Up to 20 AI answers per child each day</li><li>Everything in the pilot, all year</li><li>Founding discounts for early classrooms: just ask</li></ul><a class="btn btn-ghost" href="#start" data-kind="class">Start free · paid plans open soon</a></div><div class="plan"><h3>School</h3><div class="price">By invoice<span></span></div><ul><li>Up to 200 students</li><li>Up to 20 AI answers per child each day</li><li>About $5 per student a year</li><li>Purchase orders and invoices</li><li>We sign your student data privacy agreement</li></ul><a class="btn btn-ghost" href="privacy" id="schoolLink">Write to us</a></div></div></div>
 </div></section>
 
 <section id="start"><div class="wrap start">
-  <div class="side"><span class="eyebrow">Start free</span><h2>Create your free dashboard.</h2><p>An adult signs up here first. We email a link to confirm your signup and show your family or class code. Then install TinkerBuddy in the browser your child will use and connect it with that code. Children need no TinkerBuddy login. Tinkercad has its own separate sign-in.</p><img src="assets/mascot-explain.svg" alt="" onerror="this.remove()"></div>
+  <div class="side"><span class="eyebrow">Start free</span><h2>Create your free dashboard.</h2><p>An adult signs up here first. We email a link to confirm your signup and show your family or class code. Then install TinkerBuddy in the browser your learner will use and connect it with that code. Children need no TinkerBuddy login. Tinkercad has its own separate sign-in.</p><img src="assets/mascot-explain.svg" alt="" onerror="this.remove()"></div>
   <div>
     <div class="card" id="form">
       <div class="choice">
@@ -208,18 +274,18 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
     </div>
     <div class="card hidden" id="done">
       <h3 style="font-size:26px">Your dashboard is ready 🎉</h3>
-      <p>Next, connect TinkerBuddy on your child’s computer. Keep this page open so you can return for the family or class code.</p>
+      <p>Next, connect TinkerBuddy in the browser your learner will use. Keep this page open so you can return for the family or class code.</p>
       <p><b id="whoCode">Family code</b> — paste this into the extension’s setup page:</p><div class="secret" id="join"></div>
       <button class="btn btn-primary" id="copyFamily" type="button">Copy family or class code</button>
       <p><a class="btn btn-ghost" id="setupDownloadLink" href="https://www.tinkerbuddy.app/install/#download">Next: download and install</a></p>
       <p><b>Your private dashboard code</b> — for you only. Save it now; we can’t show it again:</p><div class="secret" id="access"></div>
       <button class="btn btn-ghost" id="copy" type="button">Copy both codes for safekeeping</button>
       <ol>
-        <li><a id="installLink" href="https://www.tinkerbuddy.app/install/">Follow the download and install guide</a> in the Chrome or Edge browser your child will use.</li>
+        <li><a id="installLink" href="https://www.tinkerbuddy.app/install/">Follow the download and install guide</a> in the Chrome or Edge browser your learner will use.</li>
         <li>On the TinkerBuddy welcome tab, paste your <span id="whoCode2">family</span> code and click <b>Connect TinkerBuddy</b>. Wait for <b>You’re connected</b>.</li>
         <li>Click <b>Open Tinkercad</b>. Sign in to Tinkercad, open a 3D design, then choose <b>Wake TinkerBuddy</b> from the extension’s menu.</li>
       </ol>
-      <p>To see progress later, open your <a id="dashLink" href="dashboard">adult dashboard</a>. If asked to sign in, use your private dashboard code or request an email link. The family code is only for connecting the extension.</p>
+      <p>To see progress later, open your <a id="dashLink" href="dashboard">adult dashboard</a>. If asked to sign in, use your private dashboard code or request an email link. Use the family or class code to connect the extension.</p>
     </div>
   </div>
 </div></section>
@@ -228,10 +294,12 @@ footer .brand{justify-content:center;margin-bottom:10px;font-size:18px}footer .b
   <div class="center" style="margin-bottom:24px"><h2>Questions</h2></div>
   <div class="faq">
     <details><summary>Does it do the design for my child?</summary><p>No. It can’t click, drag or change anything in Tinkercad. It plans with them, points at the right button and checks the step. They do the work and keep the credit.</p></details>
+    <details><summary>Can I try a project without signing up?</summary><p>Yes. Open the <a href="library/">model library</a> to explore, print or download a plan. The classroom kit includes an offline copy. Tinkercad, class assignments and progress syncing need an internet connection.</p></details>
+    <details><summary>How do I choose a challenge?</summary><p>Every model has short steps for ages 7–9, a measurement or explanation for ages 10–12 and a design challenge for ages 13+. Choose prior Tinkercad experience separately. An older beginner can still get a demonstration of the first tool.</p></details>
     <details><summary>What does it cost?</summary><p>Families: free for up to 2 children, or the Family plan at $79 a year for up to 4. Classes: a free 6-week pilot, then the Teacher plan at $299 a year per teacher, covering all your classes (up to 150 students). Schools: by invoice, about $5 per student a year. Paid plans are always your choice; we never move you onto one. See <a href="#pricing">Pricing</a>.</p></details>
     <details><summary>What do I need?</summary><p>A free Tinkercad account and Chrome or Microsoft Edge on a laptop or desktop. Tablets and phones aren’t supported.</p></details>
-    <details><summary>Which AI does it use, and is my child’s data used to train it?</summary><p>Answers come from Anthropic’s Claude, through our own server. Anthropic doesn’t use this data to train its models, and we don’t store the questions, answers or pictures. TinkerBuddy tells children it’s an AI program, not a person.</p></details>
-    <details><summary>Can my school use it?</summary><p>Yes. Create a class, give students the class code and set the switches you want (AI limits, voice, pictures). Your IT team can install it for every student: the <a href="schools" id="schoolsLink2">schools and IT guide</a> has the permissions, addresses to allow and force-install steps. We’ll sign your district’s student data privacy agreement on request: write to us at the address in the <a href="privacy" id="privacyLink4">privacy policy</a>.</p></details>
+    <details><summary>Which AI does it use, and is my child’s data used to train it?</summary><p>AI replies use Anthropic’s Claude, through our own server. Anthropic doesn’t use this data to train its models.</p><p>Questions and allowed workspace information pass through our server to the AI provider for size checks and AI answers. We do not save raw AI requests in our guidance database. The extension saves limited chat and project memory in that browser. Linked skills, activity, usage and reported replies are stored separately. A reported reply may repeat words from the question.</p><p>TinkerBuddy tells children it’s an AI program, not a person.</p></details>
+    <details><summary>Can my school use it?</summary><p>A supervised school preview needs school and IT approval first. The current download uses manual installation. Ask IT to approve an installation, update and removal method and test it on your school’s devices and network before inviting students. The <a href="schools" id="schoolsLink2">schools and IT guide</a> explains the next checks. We’ll sign your district’s student data privacy agreement on request: write to us at the address in the <a href="privacy" id="privacyLink4">privacy policy</a>.</p></details>
     <details><summary>Is this made by Tinkercad or Autodesk?</summary><p>No. TinkerBuddy is an independent product that works alongside Tinkercad. Tinkercad is a trademark of Autodesk, Inc.</p></details>
   </div>
 </div></section>
